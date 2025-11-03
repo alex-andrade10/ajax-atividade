@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AJAX com Fetch</title>
+</head>
+<body>
+  <h1>Exemplo AJAX com Fetch</h1>
+  <button id="btnCarregar">Carregar Dados</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    document.getElementById("btnCarregar").addEventListener("click", async () => {
+      const inicio = performance.now();
+      const resposta = await fetch("data/data.json");
+      const dados = await resposta.json();
+      const fim = performance.now();
+
+      document.getElementById("resultado").textContent =
+        JSON.stringify(dados, null, 2) + `\nTempo: ${(fim - inicio).toFixed(2)} ms`;
+    });
+  </script>
+</body>
+</html>
